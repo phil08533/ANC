@@ -34,6 +34,8 @@
       <input id="gain" type="range" min="0" max="25" step="1" value="5">
       <div class="range-labels"><span>0% · silent</span><span>25% · max</span></div>
       <div class="switch-row"><div><strong>Invert microphone signal</strong><small>Flip waveform polarity before playback</small></div><label class="switch"><input id="invert" type="checkbox" checked><span></span></label></div>
+      <div id="polarityStatus" class="polarity-status">INVERTED · -1 POLARITY</div>
+      <div class="device-note">Diagnostic verifies the samples leaving the audio processor. Inverting a signal alone will sound the same; cancellation requires the original noise and anti-noise to meet at your ear in opposite phase.</div>
       <div class="switch-row"><div><strong>Disable browser processing</strong><small>Echo cancellation, noise suppression & auto gain</small></div><label class="switch"><input id="raw" type="checkbox" checked><span></span></label></div>
       <div class="meter-wrap"><div class="control-line"><label>Input level</label><output id="meterValue">0%</output></div><div class="meter"><span id="meterBar"></span></div></div>
     </section>
