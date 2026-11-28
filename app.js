@@ -34,9 +34,16 @@ async function start(){
     gainNode.gain.value = Number($("gain").value)/100;
     source.connect(node).connect(gainNode).connect(context.destination);
     node.port.onmessage = (event)=>{
-      if(event.data?.rms!==undefined){
+      if(event.data?.type==="polarity"){
+        $("polarityStatus").textContent=event.data.inverted?"INVERTED · -1 POLARITY":"NORMAL · +1 POLARITY";
+        $("polarityStatus").dataset.inverted=String(event.data.inverted);
+      }
+      if(event.data?.type==="meter"){
         const level=Math.min(100,Math.round(event.data.rms*260));
         $("meterBar").style.width=level+"%";$("meterValue").textContent=level+"%";
+        const expected=event.data.inverted?-1:1;
+        const verified=Math.abs(event.data.correlation-expected)<0.001;
+        $("polarityStatus").textContent=(event.data.inverted?"INVERTED":"NORMAL")+" · "+(verified?"SIGNAL VERIFIED":"CHECK SIGNAL");
       }
     };
     $("latencyText").textContent = (context.baseLatency*1000).toFixed(1)+" ms base latency";
