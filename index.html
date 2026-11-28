@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Experimental microphone-to-headphone noise cancellation lab.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <title>ANC Lab</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">∿</span><div><strong>ANC LAB</strong><small>PERSONAL AUDIO EXPERIMENT</small></div></div><button id="installBtn" class="quiet" hidden>Install app</button></header>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse-dot"></span> EXPERIMENTAL AUDIO ENGINE</div>
+      <h1>Find your<br><em>quiet.</em></h1>
+      <p class="intro">Route a microphone into your headphones with an inverted waveform experiment. This is a prototype, not a replacement for built-in ANC.</p>
+      <div class="status-row"><span id="statusDot" class="status-dot"></span><span id="statusText">ENGINE STOPPED</span><span class="spacer"></span><span id="latencyText">— ms base latency</span></div>
+      <button id="toggleBtn" class="power-button"><span class="power-icon">⏻</span><span id="toggleLabel">START EXPERIMENT</span></button>
+      <p id="message" class="message" aria-live="polite">Connect your headphones first. Start at minimum volume.</p>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><span class="eyebrow">01 / INPUT</span><h2>Microphone source</h2></div><span class="tag">LIVE INPUT</span></div>
+      <label for="micSelect">Choose microphone</label>
+      <select id="micSelect"><option value="">Default microphone</option></select>
+      <div class="device-note">Your headphone microphone may appear by its headset or Bluetooth device name. Grant microphone permission to see device names.</div>
+      <button id="refreshBtn" class="text-button">↻ Refresh devices</button>
+    </section>
+    <section class="panel">
+      <div class="section-head"><div><span class="eyebrow">02 / OUTPUT</span><h2>Signal controls</h2></div><span class="tag">REAL TIME</span></div>
+      <div class="control-line"><label for="gain">Experiment level</label><output id="gainValue">5%</output></div>
+      <input id="gain" type="range" min="0" max="25" step="1" value="5">
+      <div class="range-labels"><span>0% · silent</span><span>25% · max</span></div>
+      <div class="switch-row"><div><strong>Invert microphone signal</strong><small>Flip waveform polarity before playback</small></div><label class="switch"><input id="invert" type="checkbox" checked><span></span></label></div>
+      <div class="switch-row"><div><strong>Disable browser processing</strong><small>Echo cancellation, noise suppression & auto gain</small></div><label class="switch"><input id="raw" type="checkbox" checked><span></span></label></div>
+      <div class="meter-wrap"><div class="control-line"><label>Input level</label><output id="meterValue">0%</output></div><div class="meter"><span id="meterBar"></span></div></div>
+    </section>
+    <section class="notice"><strong>⚠ Read before testing</strong><p>This prototype simply flips the mic waveform and plays it back. Real ANC needs a calibrated acoustic path, extremely low and predictable latency, and adaptive filtering. A delayed inverted signal can make noise louder instead of quieter. Use closed-back headphones, keep the level very low, and stop immediately if you hear feedback, ringing, or discomfort. Never test while driving, cycling, or somewhere you need to hear your surroundings.</p></section>
+    <footer><span>ANC LAB · BUILD 0.1.0</span><span>Audio stays on your device</span></footer>
+  </main>
+  <script src="./app.js" defer></script>
+</body>
+</html>
