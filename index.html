@@ -17,9 +17,22 @@
       <div class="eyebrow"><span class="pulse-dot"></span> EXPERIMENTAL AUDIO ENGINE</div>
       <h1>Find your<br><em>quiet.</em></h1>
       <p class="intro">Route a microphone into your headphones with an inverted waveform experiment. This is a prototype, not a replacement for built-in ANC.</p>
-      <div class="status-row"><span id="statusDot" class="status-dot"></span><span id="statusText">ENGINE STOPPED</span><span class="spacer"></span><span id="latencyText">— ms base latency</span></div>
+      <div class="status-row"><span id="statusDot" class="status-dot"></span><span id="statusText">ENGINE STOPPED</span><span class="spacer"></span><span id="latencyText">Latency check ready</span></div>
       <button id="toggleBtn" class="power-button"><span class="power-icon">⏻</span><span id="toggleLabel">START EXPERIMENT</span></button>
       <p id="message" class="message" aria-live="polite">Connect your headphones first. Start at minimum volume.</p>
+    </section>
+    <section class="panel latency-panel">
+      <div class="section-head"><div><span class="eyebrow">00 / DIAGNOSTICS</span><h2>Audio latency</h2></div><span class="tag">LIVE ESTIMATE</span></div>
+      <div class="latency-total"><span>Estimated pipeline delay</span><strong id="totalLatency">—</strong></div>
+      <div id="latencyQuality" class="latency-quality">START THE ENGINE TO CHECK</div>
+      <div class="latency-grid">
+        <div class="latency-metric"><span>Mic capture</span><strong id="captureLatency">—</strong></div>
+        <div class="latency-metric"><span>Web Audio base</span><strong id="baseLatency">—</strong></div>
+        <div class="latency-metric"><span>Output device</span><strong id="outputLatency">—</strong></div>
+        <div class="latency-metric"><span>Audio block (128 frames)</span><strong id="quantumLatency">—</strong></div>
+      </div>
+      <p id="latencyDetails" class="device-note">Browser APIs do not expose a true microphone-to-ear measurement.</p>
+      <p class="latency-warning">Bluetooth can add substantial delay that the browser may not report. These figures are estimates from browser/device APIs, not a physical measurement at your eardrum. “Not reported” means Android or Chrome did not expose that value.</p>
     </section>
     <section class="panel">
       <div class="section-head"><div><span class="eyebrow">01 / INPUT</span><h2>Microphone source</h2></div><span class="tag">LIVE INPUT</span></div>
@@ -40,7 +53,7 @@
       <div class="meter-wrap"><div class="control-line"><label>Input level</label><output id="meterValue">0%</output></div><div class="meter"><span id="meterBar"></span></div></div>
     </section>
     <section class="notice"><strong>⚠ Read before testing</strong><p>This prototype simply flips the mic waveform and plays it back. Real ANC needs a calibrated acoustic path, extremely low and predictable latency, and adaptive filtering. A delayed inverted signal can make noise louder instead of quieter. Use closed-back headphones, keep the level very low, and stop immediately if you hear feedback, ringing, or discomfort. Never test while driving, cycling, or somewhere you need to hear your surroundings.</p></section>
-    <footer><span>ANC LAB · BUILD 0.1.0</span><span>Audio stays on your device</span></footer>
+    <footer><span>ANC LAB · BUILD 0.2.0</span><span>Audio stays on your device</span></footer>
   </main>
   <script src="./app.js" defer></script>
 </body>
